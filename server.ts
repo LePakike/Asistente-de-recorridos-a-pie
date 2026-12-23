@@ -224,9 +224,35 @@ async function createApp() {
 
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
+    const disableHmr = process.env.DISABLE_HMR === 'true';
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        ...(disableHmr ? { hmr: false, ws: false } : {}),
+      },
       appType: 'spa',
+      plugins: disableHmr
+        ? [
+            {
+              name: 'disable-vite-ws-connect',
+              enforce: 'post',
+              transform(code: string, id: string) {
+                if (id.includes('vite/dist/client/client.mjs') || id === '/@vite/client') {
+                  return code
+                    .replace(
+                      'transport.connect(createHMRHandler(handleMessage));',
+                      '/* Vite HMR WebSocket disabled */'
+                    )
+                    .replace(
+                      'setupForwardConsoleHandler(transport, forwardConsole);',
+                      '/* Vite console forward disabled */'
+                    );
+                }
+                return null;
+              },
+            },
+          ]
+        : [],
     });
     app.use(vite.middlewares);
   } else {
