@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    background-color: #f8fafc;
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbar for itinerary sidebar */
+.scroll-subtle::-webkit-scrollbar {
+  width: 6px;
+}
+.scroll-subtle::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-subtle::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.25);
+  border-radius: 999px;
+}
+.scroll-subtle::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(100, 116, 139, 0.42);
+}
+
+/* Clean prose styling for grounded assistant responses */
+.guide-prose p {
+  margin-bottom: 0.65rem;
+  line-height: 1.6;
+}
+.guide-prose p:last-child {
+  margin-bottom: 0;
+}
+.guide-prose ul,
+.guide-prose ol {
+  margin: 0.5rem 0 0.75rem 1.25rem;
+  line-height: 1.55;
+}
+.guide-prose li {
+  margin-bottom: 0.35rem;
+}
+.guide-prose ul {
+  list-style-type: disc;
+}
+.guide-prose ol {
+  list-style-type: decimal;
+}
+.guide-prose strong {
+  font-weight: 600;
+  color: #0f172a;
+}
+.guide-prose a {
+  color: #1d4ed8;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.guide-prose h1,
+.guide-prose h2,
+.guide-prose h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: #0f172a;
+  margin-top: 0.9rem;
+  margin-bottom: 0.4rem;
+}
